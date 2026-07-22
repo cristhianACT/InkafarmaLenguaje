@@ -1,0 +1,46 @@
+/* Estilos exclusivos de dashboard.html */
+
+#chartVentas, #chartCategorias {
+  max-height: 240px;
+}
+
+#topVendidos div:last-child,
+#alertasCriticas div:last-child {
+  border-bottom: none !important;
+}
+
+/* Banner de bienvenida del dashboard de cajero */
+.banner-cajero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: linear-gradient(120deg, var(--inka-green-dark), var(--inka-green));
+  border-radius: 16px;
+  padding: 22px 26px;
+  box-shadow: 0 6px 18px rgba(28,139,60,0.25);
+}
+
+.btn-inka-white {
+  background-color: #ffffff;
+  color: var(--inka-green-dark);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background-color .15s, transform .15s;
+}
+.btn-inka-white:hover { background-color: #f0fdf4; transform: translateY(-1px); }
+
+.btn-inka-light {
+  background-color: rgba(255,255,255,0.15);
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  border: 1.5px solid rgba(255,255,255,0.35);
+  transition: background-color .15s;
+}
+.btn-inka-light:hover { background-color: rgba(255,255,255,0.28); }

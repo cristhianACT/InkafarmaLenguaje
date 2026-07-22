@@ -1,0 +1,50 @@
+/* Estilos exclusivos de cajero/ventas.html (punto de venta + boleta) */
+
+.pos-hero {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.pos-hero-icon {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  background: var(--inka-green-light);
+  color: var(--inka-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.pos-agregar {
+  background: #f9fafb;
+  border: 1px solid #eef1ef;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.pos-items {
+  border: 1px solid #eef1ef;
+  border-radius: 12px;
+  padding: 4px 14px;
+}
+.pos-items table thead tr th:last-child { width: 32px; }
+
+#boleta {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+#boletaItems td { padding: 2px 0; color: #374151; }
+
+/* Boleta imprimible: al imprimir, solo se ve la tarjeta de la boleta */
+@media print {
+  body * { visibility: hidden; }
+  #boleta, #boleta * { visibility: visible; }
+  #modalBoleta {
+    position: absolute; inset: 0; background: white; display: block; padding: 24px;
+  }
+  #boleta { box-shadow: none; margin: 0 auto; }
+  #boleta .no-imprimir { display: none; }
+}

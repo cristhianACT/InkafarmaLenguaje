@@ -1,0 +1,8 @@
+/* Estilos exclusivos de lotes.html */
+
+/* Resalta visualmente la fila cuando el lote está vencido o por vencer
+   (clases agregadas desde lotes.js según fecha_vencimiento) */
+tr.fila-vencida td { background-color: #fef2f2; }
+tr.fila-por-vencer td { background-color: #fffbeb; }
+
+#modal .grid > div { min-width: 0; }

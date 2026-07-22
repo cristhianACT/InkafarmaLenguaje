@@ -1,0 +1,12 @@
+/* Estilos exclusivos de laboratorios.html */
+
+table.tabla-inka td i.fa-industry {
+  color: var(--inka-green);
+  margin-right: 6px;
+}
+
+.badge-gray {
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  font-size: 10px;
+}

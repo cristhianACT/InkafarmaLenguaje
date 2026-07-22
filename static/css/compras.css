@@ -1,0 +1,12 @@
+/* Estilos exclusivos de compras.html */
+
+#items_tbody tr {
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.btn-inka-outline.btn-quitar {
+  border-color: var(--inka-red);
+  color: var(--inka-red);
+  padding: 4px 10px;
+}
+.btn-inka-outline.btn-quitar:hover { background-color: #fef2f2; }

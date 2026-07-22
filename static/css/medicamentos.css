@@ -1,0 +1,27 @@
+/* Estilos exclusivos de medicamentos.html */
+
+table.tabla-inka thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+/* Resalta en rojo suave el stock cuando está por debajo del mínimo
+   (la clase se agrega desde medicamentos.js según stock_total vs stock_minimo) */
+.stock-critico {
+  color: var(--inka-red);
+  font-weight: 700;
+}
+
+#buscador:focus {
+  box-shadow: 0 0 0 3px rgba(28, 139, 60, 0.15);
+}
+
+/* Cajas agrupadoras dentro del modal de medicamento (mismo lenguaje visual
+   que .mapa-box en Sucursales): fondo gris suave para separar secciones. */
+.precios-box, .receta-box {
+  background: #f9fafb;
+  border: 1px solid #eef1ef;
+  border-radius: 12px;
+  padding: 14px;
+}

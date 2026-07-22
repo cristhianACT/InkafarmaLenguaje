@@ -1,0 +1,14 @@
+/* Estilos exclusivos de ventas.html */
+
+#items_tbody tr {
+  border-bottom: 1px solid #f3f4f6;
+}
+
+/* Resumen de totales del carrito, tipo boleta de venta */
+.card .text-right#subtotalVenta,
+.card .text-right p {
+  line-height: 1.6;
+}
+#totalVenta {
+  color: var(--inka-green-dark);
+}
