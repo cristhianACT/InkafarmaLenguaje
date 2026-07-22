@@ -76,6 +76,13 @@ def _migrar_columnas_faltantes():
             if "longitud" not in columnas_sucursales:
                 conexion.execute(text("ALTER TABLE sucursales ADD COLUMN longitud FLOAT"))
 
+        if "laboratorios" in tablas:
+            columnas_laboratorios = {c["name"] for c in inspector.get_columns("laboratorios")}
+            if "latitud" not in columnas_laboratorios:
+                conexion.execute(text("ALTER TABLE laboratorios ADD COLUMN latitud FLOAT"))
+            if "longitud" not in columnas_laboratorios:
+                conexion.execute(text("ALTER TABLE laboratorios ADD COLUMN longitud FLOAT"))
+
         if "codigos_recuperacion" in tablas:
             columnas_codigos = {c["name"] for c in inspector.get_columns("codigos_recuperacion")}
             if "intentos" not in columnas_codigos:

@@ -202,6 +202,8 @@ class Laboratorio(EntidadCatalogo):
     telefono = db.Column(db.String(30))
     email = db.Column(db.String(120))
     direccion = db.Column(db.String(255))
+    latitud = db.Column(db.Float)
+    longitud = db.Column(db.Float)
 
     medicamentos = db.relationship("Medicamento", backref="laboratorio", lazy=True)
 
@@ -213,6 +215,8 @@ class Laboratorio(EntidadCatalogo):
             "telefono": self.telefono,
             "email": self.email,
             "direccion": self.direccion,
+            "latitud": self.latitud,
+            "longitud": self.longitud,
             "activo": self.activo,
         }
 

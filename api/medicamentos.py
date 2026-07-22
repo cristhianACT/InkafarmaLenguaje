@@ -123,6 +123,8 @@ def crear_laboratorio():
         telefono=data.get("telefono"),
         email=data.get("email"),
         direccion=data.get("direccion"),
+        latitud=data.get("latitud"),
+        longitud=data.get("longitud"),
     )
     db.session.add(lab)
     db.session.commit()
@@ -135,7 +137,7 @@ def crear_laboratorio():
 def actualizar_laboratorio(id):
     lab = Laboratorio.query.get_or_404(id)
     data = request.get_json()
-    for campo in ["nombre", "ruc", "telefono", "email", "direccion"]:
+    for campo in ["nombre", "ruc", "telefono", "email", "direccion", "latitud", "longitud"]:
         if campo in data:
             setattr(lab, campo, data[campo])
     if "activo" in data:
