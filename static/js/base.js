@@ -1,5 +1,20 @@
 // Utilidades compartidas por todas las páginas del sistema
 
+// Escapa texto antes de insertarlo en innerHTML. Todo campo de texto libre
+// (nombre, dirección, email, notas...) viene de datos que un usuario pudo
+// escribir, así que sin esto un valor como "<img src=x onerror=...>"
+// guardado en un registro se ejecutaría como HTML/JS para cualquiera que
+// abra esa tabla (XSS almacenado).
+function escapeHtml(valor) {
+  if (valor === null || valor === undefined) return "";
+  return String(valor)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function csrfToken() {
   const meta = document.querySelector('meta[name="csrf-token"]');
   return meta ? meta.content : "";

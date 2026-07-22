@@ -24,17 +24,17 @@ async function cargar() {
     mostrarToast(e.message, "error");
     return;
   }
-  document.getElementById("f_medicamento").innerHTML = medicamentos.map(m => `<option value="${m.id}">${m.nombre}</option>`).join("");
+  document.getElementById("f_medicamento").innerHTML = medicamentos.map(m => `<option value="${m.id}">${escapeHtml(m.nombre)}</option>`).join("");
   document.getElementById("f_sucursal").innerHTML = '<option value="">Todas las sucursales</option>' +
-    sucursales.map(s => `<option value="${s.id}">${s.nombre}</option>`).join("");
+    sucursales.map(s => `<option value="${s.id}">${escapeHtml(s.nombre)}</option>`).join("");
   renderTabla();
 }
 
 function detalleTexto(p) {
-  if (p.tipo === "porcentaje") return `${p.medicamento}: ${p.valor}% off`;
-  if (p.tipo === "monto_fijo") return `${p.medicamento}: -${formatearMoneda(p.valor)}/u`;
-  if (p.tipo === "nxm") return `${p.medicamento}: lleva ${p.lleva} paga ${p.paga}`;
-  if (p.tipo === "cupon") return `Código "${p.codigo}": ${p.valor}% off boleta`;
+  if (p.tipo === "porcentaje") return `${escapeHtml(p.medicamento)}: ${p.valor}% off`;
+  if (p.tipo === "monto_fijo") return `${escapeHtml(p.medicamento)}: -${formatearMoneda(p.valor)}/u`;
+  if (p.tipo === "nxm") return `${escapeHtml(p.medicamento)}: lleva ${p.lleva} paga ${p.paga}`;
+  if (p.tipo === "cupon") return `Código "${escapeHtml(p.codigo)}": ${p.valor}% off boleta`;
   return "-";
 }
 
@@ -52,11 +52,11 @@ function renderTabla() {
 
   document.getElementById("tbody").innerHTML = pagina.map(p => `
     <tr>
-      <td class="font-medium text-gray-700">${p.nombre}</td>
-      <td><span class="badge badge-yellow">${NOMBRE_TIPO[p.tipo] || p.tipo}</span></td>
+      <td class="font-medium text-gray-700">${escapeHtml(p.nombre)}</td>
+      <td><span class="badge badge-yellow">${escapeHtml(NOMBRE_TIPO[p.tipo] || p.tipo)}</span></td>
       <td class="text-sm text-gray-600">${detalleTexto(p)}</td>
       <td class="text-xs text-gray-500">${formatearFecha(p.fecha_inicio)} - ${formatearFecha(p.fecha_fin)}</td>
-      <td class="text-sm text-gray-600">${p.sucursal || 'Todas'}</td>
+      <td class="text-sm text-gray-600">${p.sucursal ? escapeHtml(p.sucursal) : 'Todas'}</td>
       <td>${!p.activo ? '<span class="badge badge-gray">Desactivada</span>' : (p.vigente ? '<span class="badge badge-green">Vigente</span>' : '<span class="badge badge-gray">Fuera de fecha</span>')}</td>
       <td class="whitespace-nowrap">
         <button data-id="${p.id}" class="btn-editar text-inka-green mr-2"><i class="fa-solid fa-pen"></i></button>

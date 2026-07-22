@@ -18,7 +18,7 @@ async function cargar() {
     mostrarToast(e.message, "error");
     return;
   }
-  document.getElementById("f_laboratorio").innerHTML = laboratorios.map(l => `<option value="${l.id}">${l.nombre}</option>`).join("");
+  document.getElementById("f_laboratorio").innerHTML = laboratorios.map(l => `<option value="${l.id}">${escapeHtml(l.nombre)}</option>`).join("");
   renderTabla();
 }
 
@@ -33,10 +33,10 @@ function renderTabla() {
 
   document.getElementById("tbody").innerHTML = pagina.map(m => `
     <tr>
-      <td class="font-mono text-xs">${m.codigo}</td>
-      <td class="font-medium text-gray-700">${m.nombre} ${m.requiere_receta ? '<span class="badge badge-yellow ml-1">Receta</span>' : ''}</td>
-      <td>${m.laboratorio || '-'}</td>
-      <td>${m.categoria || '-'}</td>
+      <td class="font-mono text-xs">${escapeHtml(m.codigo)}</td>
+      <td class="font-medium text-gray-700">${escapeHtml(m.nombre)} ${m.requiere_receta ? '<span class="badge badge-yellow ml-1">Receta</span>' : ''}</td>
+      <td>${escapeHtml(m.laboratorio) || '-'}</td>
+      <td>${escapeHtml(m.categoria) || '-'}</td>
       <td>${formatearMoneda(m.precio_venta)}</td>
       <td>${m.stock_total <= m.stock_minimo ? `<span class="badge badge-red">${m.stock_total}</span>` : `<span class="badge badge-green">${m.stock_total}</span>`}</td>
       <td>${m.activo ? '<span class="badge badge-green">Activo</span>' : '<span class="badge badge-gray">Inactivo</span>'}</td>

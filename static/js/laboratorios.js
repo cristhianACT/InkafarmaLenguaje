@@ -30,8 +30,8 @@ function renderTabla() {
 
   document.getElementById("tbody").innerHTML = pagina.map(l => `
     <tr>
-      <td class="font-medium text-gray-700"><i class="fa-solid fa-industry"></i>${l.nombre}</td>
-      <td>${l.ruc || '-'}</td><td>${l.telefono || '-'}</td><td>${l.email || '-'}</td><td>${l.direccion || '-'}</td>
+      <td class="font-medium text-gray-700"><i class="fa-solid fa-industry"></i>${escapeHtml(l.nombre)}</td>
+      <td>${escapeHtml(l.ruc) || '-'}</td><td>${escapeHtml(l.telefono) || '-'}</td><td>${escapeHtml(l.email) || '-'}</td><td>${escapeHtml(l.direccion) || '-'}</td>
       <td>${l.activo ? '<span class="badge badge-green">Activo</span>' : '<span class="badge badge-gray">Inactivo</span>'}</td>
       <td class="whitespace-nowrap">
         <button data-id="${l.id}" class="btn-editar text-inka-green mr-2"><i class="fa-solid fa-pen"></i></button>

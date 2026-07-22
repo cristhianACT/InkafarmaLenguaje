@@ -2,13 +2,13 @@
 
 function filaMed(m) {
   return `<div class="flex items-center justify-between border-b border-gray-50 pb-2">
-    <span class="text-gray-600">${m.nombre}</span>
+    <span class="text-gray-600">${escapeHtml(m.nombre)}</span>
     <span class="badge badge-gray">Stock: ${m.stock_total} / mín. ${m.stock_minimo}</span>
   </div>`;
 }
 function filaLote(l) {
   return `<div class="flex items-center justify-between border-b border-gray-50 pb-2">
-    <span class="text-gray-600">${l.medicamento} <span class="text-xs text-gray-400">(Lote ${l.numero_lote})</span></span>
+    <span class="text-gray-600">${escapeHtml(l.medicamento)} <span class="text-xs text-gray-400">(Lote ${escapeHtml(l.numero_lote)})</span></span>
     ${badgeVencimiento(l.dias_para_vencer)}
   </div>`;
 }

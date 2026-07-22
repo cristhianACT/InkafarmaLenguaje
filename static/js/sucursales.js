@@ -28,9 +28,9 @@ function renderTabla() {
 
   document.getElementById("tbody").innerHTML = pagina.map(s => `
     <tr>
-      <td class="font-medium text-gray-700"><i class="fa-solid fa-shop text-inka-green mr-1"></i>${s.nombre}</td>
-      <td>${s.direccion || '-'}</td>
-      <td>${s.telefono || '-'}</td>
+      <td class="font-medium text-gray-700"><i class="fa-solid fa-shop text-inka-green mr-1"></i>${escapeHtml(s.nombre)}</td>
+      <td>${escapeHtml(s.direccion) || '-'}</td>
+      <td>${escapeHtml(s.telefono) || '-'}</td>
       <td>${s.activo ? '<span class="badge badge-green">Activa</span>' : '<span class="badge badge-gray">Inactiva</span>'}</td>
       <td class="whitespace-nowrap">
         <button data-id="${s.id}" class="btn-editar text-inka-green mr-2"><i class="fa-solid fa-pen"></i></button>

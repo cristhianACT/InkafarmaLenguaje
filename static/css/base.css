@@ -11,15 +11,11 @@ body {
   background-color: #f4f7f5;
 }
 
-.bg-inka-green { background-color: var(--inka-green); }
-.bg-inka-green-dark { background-color: var(--inka-green-dark); }
-.bg-inka-green-light { background-color: var(--inka-green-light); }
-.bg-inka-red { background-color: var(--inka-red); }
-.bg-inka-yellow { background-color: var(--inka-yellow); }
-.text-inka-green { color: var(--inka-green); }
-.text-inka-red { color: var(--inka-red); }
+/* bg-inka-*, text-inka-*, border-inka-*, ring-inka-* (y sus variantes
+   hover:/focus:) ahora los genera Tailwind directamente desde el @theme
+   en static/src/tailwind.css. Se mantiene aquí solo el que necesita un
+   valor distinto al de la marca por contraste de lectura sobre fondo claro. */
 .text-inka-yellow { color: #b45309; }
-.border-inka-green { border-color: var(--inka-green); }
 
 /* Scrollbar más discreto para el sidebar y las tablas */
 ::-webkit-scrollbar { width: 8px; height: 8px; }

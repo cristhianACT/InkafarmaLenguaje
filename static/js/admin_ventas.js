@@ -30,9 +30,9 @@ function renderTabla() {
 
   document.getElementById("tbody").innerHTML = pagina.map(v => `
     <tr class="${v.estado === 'Anulada' ? 'opacity-50' : ''}">
-      <td class="font-mono text-xs">${v.numero_venta}</td>
-      <td>${v.cliente_nombre}</td><td>${v.usuario}</td><td>${formatearFecha(v.fecha)}</td>
-      <td><span class="badge badge-green">${v.metodo_pago}</span></td>
+      <td class="font-mono text-xs">${escapeHtml(v.numero_venta)}</td>
+      <td>${escapeHtml(v.cliente_nombre)}</td><td>${escapeHtml(v.usuario)}</td><td>${formatearFecha(v.fecha)}</td>
+      <td><span class="badge badge-green">${escapeHtml(v.metodo_pago)}</span></td>
       <td class="font-semibold">${formatearMoneda(v.total)}</td>
       <td>${v.estado === 'Anulada' ? '<span class="badge badge-red">Anulada</span>' : '<span class="badge badge-green">Completada</span>'}</td>
       <td class="whitespace-nowrap">

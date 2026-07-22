@@ -28,10 +28,10 @@ function renderTabla() {
 
   document.getElementById("tbody").innerHTML = pagina.map(v => `
     <tr>
-      <td class="font-mono text-xs">${v.numero_venta}</td>
-      <td>${v.cliente_nombre}</td>
+      <td class="font-mono text-xs">${escapeHtml(v.numero_venta)}</td>
+      <td>${escapeHtml(v.cliente_nombre)}</td>
       <td>${formatearFecha(v.fecha)}</td>
-      <td><span class="badge badge-green">${v.metodo_pago}</span></td>
+      <td><span class="badge badge-green">${escapeHtml(v.metodo_pago)}</span></td>
       <td class="font-semibold">${formatearMoneda(v.total)}</td>
       <td class="whitespace-nowrap">
         <button data-id="${v.id}" class="btn-ver-boleta text-inka-green"><i class="fa-solid fa-receipt mr-1"></i>Ver boleta</button>
@@ -53,7 +53,7 @@ function mostrarBoleta(venta) {
   document.getElementById("boletaMetodo").innerText = venta.metodo_pago;
   document.getElementById("boletaItems").innerHTML = venta.detalles.map(d => `
     <tr>
-      <td class="py-0.5">${d.medicamento}${d.promocion ? `<br><span class="text-[10px] text-inka-green"><i class="fa-solid fa-tag"></i> ${d.promocion}</span>` : ''}</td>
+      <td class="py-0.5">${escapeHtml(d.medicamento)}${d.promocion ? `<br><span class="text-[10px] text-inka-green"><i class="fa-solid fa-tag"></i> ${escapeHtml(d.promocion)}</span>` : ''}</td>
       <td>${d.cantidad}</td><td class="text-right">${formatearMoneda(d.subtotal)}</td>
     </tr>`).join("");
   document.getElementById("boletaSubtotal").innerText = formatearMoneda(subtotal);

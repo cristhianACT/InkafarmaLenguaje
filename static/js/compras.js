@@ -15,9 +15,9 @@ async function cargar() {
     mostrarToast(e.message, "error");
     return;
   }
-  document.getElementById("f_laboratorio").innerHTML = laboratorios.map(l => `<option value="${l.id}">${l.nombre}</option>`).join("");
-  document.getElementById("f_sucursal").innerHTML = sucursales.map(s => `<option value="${s.id}">${s.nombre}</option>`).join("");
-  document.getElementById("item_medicamento").innerHTML = medicamentos.map(m => `<option value="${m.id}" data-precio="${m.precio_compra}">${m.nombre}</option>`).join("");
+  document.getElementById("f_laboratorio").innerHTML = laboratorios.map(l => `<option value="${l.id}">${escapeHtml(l.nombre)}</option>`).join("");
+  document.getElementById("f_sucursal").innerHTML = sucursales.map(s => `<option value="${s.id}">${escapeHtml(s.nombre)}</option>`).join("");
+  document.getElementById("item_medicamento").innerHTML = medicamentos.map(m => `<option value="${m.id}" data-precio="${m.precio_compra}">${escapeHtml(m.nombre)}</option>`).join("");
   renderTabla();
 }
 
@@ -33,10 +33,10 @@ function renderTabla() {
 
   document.getElementById("tbody").innerHTML = pagina.map(c => `
     <tr class="${c.estado === 'Anulada' ? 'opacity-50' : ''}">
-      <td class="font-mono text-xs">${c.numero_compra}</td>
-      <td>${c.laboratorio}</td>
-      <td class="text-sm text-gray-600">${c.sucursal || '-'}</td>
-      <td>${c.usuario}</td><td>${formatearFecha(c.fecha)}</td>
+      <td class="font-mono text-xs">${escapeHtml(c.numero_compra)}</td>
+      <td>${escapeHtml(c.laboratorio)}</td>
+      <td class="text-sm text-gray-600">${escapeHtml(c.sucursal) || '-'}</td>
+      <td>${escapeHtml(c.usuario)}</td><td>${formatearFecha(c.fecha)}</td>
       <td class="font-semibold">${formatearMoneda(c.total)}</td>
       <td>${c.detalles.length} ítem(s)</td>
       <td>${c.estado === 'Anulada' ? '<span class="badge badge-red">Anulada</span>' : '<span class="badge badge-green">Completada</span>'}</td>
@@ -92,7 +92,7 @@ function agregarItem() {
 function renderItems() {
   document.getElementById("items_tbody").innerHTML = itemsCompra.map((it, i) => `
     <tr class="border-b border-gray-50">
-      <td class="py-1">${it.nombre}</td><td>${it.numero_lote}</td><td>${it.fecha_vencimiento}</td>
+      <td class="py-1">${escapeHtml(it.nombre)}</td><td>${escapeHtml(it.numero_lote)}</td><td>${escapeHtml(it.fecha_vencimiento)}</td>
       <td>${it.cantidad} x ${formatearMoneda(it.precio_unitario)}</td>
       <td class="text-right"><button onclick="quitarItem(${i})" class="text-inka-red"><i class="fa-solid fa-xmark"></i></button></td>
     </tr>`).join("");

@@ -21,7 +21,7 @@ async function cargarSucursalesFiltro() {
   try {
     const sucursales = await apiRequest("/api/sucursales");
     select.innerHTML = '<option value="">Todas las sucursales</option>' +
-      sucursales.map(s => `<option value="${s.id}">${s.nombre}</option>`).join("");
+      sucursales.map(s => `<option value="${s.id}">${escapeHtml(s.nombre)}</option>`).join("");
   } catch (e) { /* si falla, se queda con "Todas las sucursales" */ }
 }
 
@@ -90,7 +90,7 @@ async function cargarDashboard() {
     document.getElementById("topVendidos").innerHTML = topVendidos.length
       ? topVendidos.map((p, i) => `
           <div class="flex items-center justify-between border-b border-gray-50 pb-2">
-            <span class="text-gray-600"><b class="text-inka-green">#${i + 1}</b> ${p.medicamento}</span>
+            <span class="text-gray-600"><b class="text-inka-green">#${i + 1}</b> ${escapeHtml(p.medicamento)}</span>
             <span class="badge badge-green">${p.cantidad_vendida} unid.</span>
           </div>`).join("")
       : `<p class="text-gray-400 text-sm">Aún no hay ventas registradas.</p>`;
@@ -100,7 +100,7 @@ async function cargarDashboard() {
     document.getElementById("alertasCriticas").innerHTML = criticas.length
       ? criticas.map(m => `
           <div class="flex items-center justify-between border-b border-gray-50 pb-2">
-            <span class="text-gray-600">${m.nombre}</span>
+            <span class="text-gray-600">${escapeHtml(m.nombre)}</span>
             <span class="badge badge-red">Stock: ${m.stock_total} / mín. ${m.stock_minimo}</span>
           </div>`).join("")
       : `<p class="text-gray-400 text-sm">No hay alertas críticas por el momento.</p>`;
@@ -116,7 +116,7 @@ async function cargarDashboard() {
     document.getElementById("alertasFuncionales").innerHTML = alertasFuncionales.length
       ? alertasFuncionales.map(a => `
           <div class="flex items-center justify-between border-b border-gray-50 pb-2">
-            <span class="text-gray-600">${a.medicamento}</span>
+            <span class="text-gray-600">${escapeHtml(a.medicamento)}</span>
             <span class="badge ${BADGE_NIVEL[a.nivel] || 'badge-gray'}">${a.nivel.replace('_', ' ')}</span>
           </div>`).join("")
       : `<p class="text-gray-400 text-sm">Sin alertas por el momento.</p>`;

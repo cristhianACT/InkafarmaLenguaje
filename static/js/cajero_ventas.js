@@ -6,7 +6,7 @@ const sucursalId = document.body.dataset.sucursalId;
 async function cargar() {
   medicamentos = await apiRequest(`/api/medicamentos?activos=1&sucursal_id=${sucursalId}`);
   document.getElementById("item_medicamento").innerHTML = medicamentos.map(m =>
-    `<option value="${m.id}" data-precio="${m.precio_venta}" data-stock="${m.stock_total}" data-receta="${m.requiere_receta ? '1' : '0'}">${m.nombre} (stock: ${m.stock_total}) - ${formatearMoneda(m.precio_venta)}</option>`).join("");
+    `<option value="${m.id}" data-precio="${m.precio_venta}" data-stock="${m.stock_total}" data-receta="${m.requiere_receta ? '1' : '0'}">${escapeHtml(m.nombre)} (stock: ${m.stock_total}) - ${formatearMoneda(m.precio_venta)}</option>`).join("");
   alCambiarMedicamento();
 }
 
@@ -83,7 +83,7 @@ function renderItems() {
   const hayItems = itemsVenta.length > 0;
   document.getElementById("items_tbody").innerHTML = itemsVenta.map((it, i) => `
     <tr class="border-b border-gray-50">
-      <td class="py-2 text-gray-700">${it.nombre} ${it.numero_receta ? `<span class="badge badge-yellow ml-1" title="N° receta: ${it.numero_receta}">Receta ${it.numero_receta}</span>` : ''}</td>
+      <td class="py-2 text-gray-700">${escapeHtml(it.nombre)} ${it.numero_receta ? `<span class="badge badge-yellow ml-1" title="N° receta: ${escapeHtml(it.numero_receta)}">Receta ${escapeHtml(it.numero_receta)}</span>` : ''}</td>
       <td class="text-gray-500">${it.cantidad}</td>
       <td class="text-gray-500">${formatearMoneda(it.precio_unitario)}</td>
       <td class="text-right font-medium text-gray-700">${formatearMoneda(it.cantidad * it.precio_unitario)}</td>
@@ -172,7 +172,7 @@ function mostrarBoleta(venta) {
   document.getElementById("boletaReferencia").innerText = venta.referencia_pago || "";
   document.getElementById("boletaItems").innerHTML = venta.detalles.map(d => `
     <tr>
-      <td class="py-0.5">${d.medicamento}${d.promocion ? `<br><span class="text-[10px] text-inka-green"><i class="fa-solid fa-tag"></i> ${d.promocion}</span>` : ''}</td>
+      <td class="py-0.5">${escapeHtml(d.medicamento)}${d.promocion ? `<br><span class="text-[10px] text-inka-green"><i class="fa-solid fa-tag"></i> ${escapeHtml(d.promocion)}</span>` : ''}</td>
       <td>${d.cantidad}</td><td class="text-right">${formatearMoneda(d.subtotal)}</td>
     </tr>`).join("");
   document.getElementById("boletaSubtotal").innerText = formatearMoneda(subtotal);

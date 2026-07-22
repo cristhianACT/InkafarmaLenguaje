@@ -18,7 +18,7 @@ Medicamentos · Laboratorios · Compras · Ventas (con promociones y cupones) ·
 - **Cajero:** punto de venta (`/ventas`), historial de sus propias ventas (`/mis-ventas`) y consulta de stock/alertas, todo acotado a su sucursal asignada. No puede editar el catálogo ni ver otras sucursales.
 
 ## Tecnologías usadas
-- **Frontend:** HTML5, CSS3, JavaScript (vanilla, fetch API), Tailwind CSS (CDN), Font Awesome (CDN), Chart.js (CDN).
+- **Frontend:** HTML5, CSS3, JavaScript (vanilla, fetch API), Tailwind CSS, Font Awesome (CDN), Chart.js (CDN).
 - **Backend:** Python 3, Flask, Flask-SQLAlchemy.
 - **Ciencia de datos:** Pandas, NumPy.
 - **Reportes:** openpyxl (Excel) y ReportLab (PDF), con logo institucional embebido.
@@ -26,6 +26,22 @@ Medicamentos · Laboratorios · Compras · Ventas (con promociones y cupones) ·
 - **Pruebas:** pytest (`tests/`).
 - **Base de datos:** **PostgreSQL (pgAdmin)**, configurado por defecto en este proyecto — también es compatible con SQLite si prefieres cero configuración (ver abajo).
 - **Programación lógica:** Prolog (`reglas.pl`). Si no tienes SWI-Prolog instalado, el sistema usa automáticamente un motor equivalente en Python puro, así que **funciona sin instalar nada adicional**.
+
+---
+
+## 🎨 Tailwind CSS (build local, no CDN)
+
+El proyecto usa **Tailwind CSS v4** compilado con la Tailwind CLI oficial, no el script de CDN. El archivo `static/css/tailwind.css` ya viene generado y subido al repo, así que **no necesitas Node.js para simplemente correr el proyecto** (`python app.py` funciona tal cual).
+
+Solo necesitas Node.js si vas a **editar clases de Tailwind** en los templates o en `static/js/` (por ejemplo, agregar una clase nueva que hoy no exista en `static/css/tailwind.css`):
+
+```bash
+npm install       # instala tailwindcss y su CLI (una sola vez)
+npm run build:css # compila static/src/tailwind.css -> static/css/tailwind.css (una vez)
+npm run watch:css # o, mientras editas: recompila automáticamente en cada cambio
+```
+
+Los colores de marca (`inka-green`, `inka-green-dark`, `inka-green-light`, `inka-red`, `inka-yellow`) están definidos como tokens reales de Tailwind en `static/src/tailwind.css` (bloque `@theme`), así que soportan todas las variantes automáticamente: `bg-inka-green`, `hover:bg-inka-green-dark`, `focus:ring-inka-green`, etc.
 
 ---
 

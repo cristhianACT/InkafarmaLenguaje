@@ -16,9 +16,9 @@ async function cargar() {
     mostrarToast(e.message, "error");
     return;
   }
-  document.getElementById("f_rol").innerHTML = roles.map(r => `<option value="${r.id}">${r.nombre}</option>`).join("");
+  document.getElementById("f_rol").innerHTML = roles.map(r => `<option value="${r.id}">${escapeHtml(r.nombre)}</option>`).join("");
   document.getElementById("f_sucursal").innerHTML = '<option value="">Sin asignar (ve todas las sucursales)</option>' +
-    sucursales.map(s => `<option value="${s.id}">${s.nombre}</option>`).join("");
+    sucursales.map(s => `<option value="${s.id}">${escapeHtml(s.nombre)}</option>`).join("");
   renderTabla();
 }
 
@@ -40,12 +40,18 @@ function renderTabla() {
     const esUno_mismo = u.id === usuarioIdActual;
     const tituloToggle = u.activo ? "Desactivar usuario" : "Activar usuario";
     const iconoToggle = u.activo ? "fa-toggle-on" : "fa-toggle-off";
+    const inicial = (u.nombre || "?").trim().charAt(0).toUpperCase();
     return `
     <tr>
-      <td class="font-medium text-gray-700">${u.nombre}</td>
-      <td>${u.email}</td>
-      <td><span class="badge ${u.rol === 'Administrador' ? 'badge-rol-administrador' : 'badge-rol-cajero'}">${u.rol}</span></td>
-      <td class="text-sm text-gray-600">${u.sucursal || '<span class="text-gray-400">Todas</span>'}</td>
+      <td class="font-medium text-gray-700">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-inka-green-light flex items-center justify-center text-inka-green font-bold text-xs shrink-0">${escapeHtml(inicial)}</div>
+          ${escapeHtml(u.nombre)}
+        </div>
+      </td>
+      <td>${escapeHtml(u.email)}</td>
+      <td><span class="badge ${u.rol === 'Administrador' ? 'badge-rol-administrador' : 'badge-rol-cajero'}">${escapeHtml(u.rol)}</span></td>
+      <td class="text-sm text-gray-600">${u.sucursal ? escapeHtml(u.sucursal) : '<span class="text-gray-400">Todas</span>'}</td>
       <td>${u.activo ? '<span class="badge badge-green">Activo</span>' : '<span class="badge badge-gray">Inactivo</span>'}</td>
       <td class="whitespace-nowrap">
         <button data-id="${u.id}" class="btn-editar text-inka-green mr-2" title="Editar"><i class="fa-solid fa-pen"></i></button>

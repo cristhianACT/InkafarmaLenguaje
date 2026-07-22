@@ -15,10 +15,10 @@ async function cargar() {
     mostrarToast(e.message, "error");
     return;
   }
-  document.getElementById("f_medicamento").innerHTML = medicamentos.map(m => `<option value="${m.id}">${m.nombre} (${m.codigo})</option>`).join("");
-  document.getElementById("f_sucursal").innerHTML = sucursales.map(s => `<option value="${s.id}">${s.nombre}</option>`).join("");
+  document.getElementById("f_medicamento").innerHTML = medicamentos.map(m => `<option value="${m.id}">${escapeHtml(m.nombre)} (${escapeHtml(m.codigo)})</option>`).join("");
+  document.getElementById("f_sucursal").innerHTML = sucursales.map(s => `<option value="${s.id}">${escapeHtml(s.nombre)}</option>`).join("");
   document.getElementById("filtroSucursal").innerHTML = '<option value="">Todas las sucursales</option>' +
-    sucursales.map(s => `<option value="${s.id}">${s.nombre}</option>`).join("");
+    sucursales.map(s => `<option value="${s.id}">${escapeHtml(s.nombre)}</option>`).join("");
   renderTabla();
 }
 
@@ -38,9 +38,9 @@ function renderTabla() {
     const filaClase = l.dias_para_vencer < 0 ? "fila-vencida" : (l.dias_para_vencer <= 30 ? "fila-por-vencer" : "");
     return `
     <tr class="${filaClase}">
-      <td class="font-medium text-gray-700">${l.medicamento}</td>
-      <td class="text-sm text-gray-600">${l.sucursal || '-'}</td>
-      <td class="font-mono text-xs">${l.numero_lote}</td>
+      <td class="font-medium text-gray-700">${escapeHtml(l.medicamento)}</td>
+      <td class="text-sm text-gray-600">${escapeHtml(l.sucursal) || '-'}</td>
+      <td class="font-mono text-xs">${escapeHtml(l.numero_lote)}</td>
       <td>${formatearFecha(l.fecha_vencimiento)}</td>
       <td>${badgeVencimiento(l.dias_para_vencer)}</td>
       <td>${l.cantidad_inicial}</td>

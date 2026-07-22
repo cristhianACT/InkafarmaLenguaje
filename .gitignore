@@ -2,6 +2,9 @@
 .venv/
 venv/
 
+# Dependencias de Node (Tailwind CSS)
+node_modules/
+
 # Variables de entorno (contiene credenciales: BD y correo)
 .env
 
