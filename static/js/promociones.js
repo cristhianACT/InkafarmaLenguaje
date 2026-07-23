@@ -52,7 +52,7 @@ function renderTabla() {
 
   document.getElementById("tbody").innerHTML = pagina.map(p => `
     <tr>
-      <td class="font-medium text-gray-700">${escapeHtml(p.nombre)}</td>
+      <td class="font-medium text-gray-700"><i class="fa-solid fa-tag text-inka-green mr-1"></i>${escapeHtml(p.nombre)}</td>
       <td><span class="badge badge-yellow">${escapeHtml(NOMBRE_TIPO[p.tipo] || p.tipo)}</span></td>
       <td class="text-sm text-gray-600">${detalleTexto(p)}</td>
       <td class="text-xs text-gray-500">${formatearFecha(p.fecha_inicio)} - ${formatearFecha(p.fecha_fin)}</td>
